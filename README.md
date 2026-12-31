@@ -1,5 +1,7 @@
 # LostLink
 
+[![ci](https://github.com/Aru-150905/LOSTLINK-/actions/workflows/ci.yml/badge.svg)](https://github.com/Aru-150905/LOSTLINK-/actions/workflows/ci.yml)
+
 **AI-powered lost & found for college festivals**
 
 **Repository:** https://github.com/Aru-150905/LOSTLINK-
@@ -176,7 +178,7 @@ docker compose up --build
 ## Project Structure
 
 ```
-Lost-and-Found-Fest-App-WORKING/
+LOSTLINK-/
 ├── frontend/              # Next.js app (pages, components, Supabase client)
 ├── backend/
 │   └── app/
@@ -184,7 +186,9 @@ Lost-and-Found-Fest-App-WORKING/
 │       ├── services/      # Business logic, Supabase, storage, email
 │       └── main.py        # FastAPI entry point
 ├── ai/
-│   └── embeddings.py      # CLIP + Sentence Transformer embedding service
+│   ├── embeddings.py      # CLIP + Sentence Transformer embedding service
+│   └── matching.py        # Weighted match scoring
+├── tests/                 # Tests for the match scoring
 ├── supabase/
 │   └── migrations/        # Database schema, pgvector RPC, RLS policies
 ├── scripts/
@@ -242,7 +246,7 @@ When an item is uploaded, the backend:
    - **Text score** — cosine similarity on text embeddings
    - **Metadata score** — location proximity, time window, category overlap
 
-5. Combines scores (70% / 20% / 10%) and keeps matches above the confidence threshold (default: 0.35)
+5. Combines scores (70% / 20% / 10%) and keeps matches above the confidence threshold (default: 0.40)
 
 ---
 
@@ -274,6 +278,11 @@ For a live festival deployment with [Supabase Cloud](https://supabase.com):
 
 ---
 
-## License
+## Tests
 
-Add your license here (e.g. MIT).
+```bash
+pip install pytest numpy pillow
+python -m pytest
+```
+
+These cover the match scoring rules and need no models or database.
